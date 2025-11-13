@@ -5,6 +5,7 @@ import { ProdutoService } from '../produto-service';
 import { Produto } from '../produto';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProdutoApiService } from '../produto-api-service';
+import { SupabaseApi } from '../supabase-api';
 
 @Component({
   selector: 'app-form-produtos',
@@ -20,6 +21,7 @@ export class FormProdutos {
   produtoApiService = inject(ProdutoApiService);
   route = inject(ActivatedRoute);
   router = inject(Router);
+  supabaseApi = inject(SupabaseApi);
 
   constructor() {
     this.id = this.route.snapshot.params['id'];
@@ -39,9 +41,9 @@ export class FormProdutos {
     }
     else {
 
-        this.produtoApiService.inserir(this.produto()).subscribe(
-          (prod) => {
-            alert(`Produto ${prod.nome} cadastrado com sucesso!`)
+        this.supabaseApi.inserir(this.produto()).then(
+          () => {
+            alert(`Produto ${this.produto().nome} cadastrado com sucesso!`)
             this.produto.set(new Produto());
           }
         )

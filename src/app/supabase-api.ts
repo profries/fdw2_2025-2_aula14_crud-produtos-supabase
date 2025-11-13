@@ -22,5 +22,11 @@ export class SupabaseApi {
     return data || [];
   }
 
+  async inserir(produto: Produto) {
+    let { error } = await this.supabase.from('produtos')
+      .insert({ nome: produto.nome, preco: produto.preco });
+    if(error) console.log(error);
+  }
+
 }
 
